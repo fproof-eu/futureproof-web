@@ -6,7 +6,7 @@ futureproof public web deliverables
 | Title | Family | Slug | Published | URL |
 |---|---|---|---|---|
 | HCL/MSD Contractor Onboarding — Step 1 | onboarding | hcl | 2026-09-01 | https://prezentacia.fproof.eu/onboarding/hcl/ |
-| HCL/MSD Time & Billing — Step 2 | onboarding | hcl-billing | 2026-09-04 | https://prezentacia.fproof.eu/onboarding/hcl-billing/ |
+| HCL/MSD Time & Billing — Step 2 | onboarding | hcl-billing | 2026-09-04 (updated 2026-11-18: single forecast lane, Unit 1/2 removed) | https://prezentacia.fproof.eu/onboarding/hcl-billing/ |
 | futureproof — Company Introduction 2026 (public) | presentations | intro-deck | 2026-10-15 | https://prezentacia.fproof.eu/presentations/intro-deck/ |
 
 ## Unpublished

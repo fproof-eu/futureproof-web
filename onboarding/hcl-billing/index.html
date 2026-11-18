@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
 <title>Time &amp; Billing — futureproof</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -67,9 +67,8 @@
   .rgrid .due{outline:2px solid var(--charcoal);outline-offset:-2px}
   .rnote{font-size:12.5px;color:var(--muted);margin-top:10px;max-width:680px}
   .badge{display:inline-block;font-size:11px;font-weight:600;font-family:'Poppins',sans-serif;letter-spacing:.04em;padding:2px 8px;border-radius:3px;color:#fff;vertical-align:middle}
-  .unit-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .unit-cards{display:grid;grid-template-columns:minmax(0,680px);gap:16px}
   .ucard{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--blue);padding:20px 22px}
-  .ucard.u1{border-top-color:#E0872D}
   .ucard h3{font-size:18px;margin-bottom:4px}
   .ucard .tool{font-size:13px;color:var(--muted);margin-bottom:14px}
   .ucard dl{font-size:14px}
@@ -109,7 +108,7 @@
     <div class="stepnav">
       <a href="/onboarding/hcl/">← Step 1 · Onboarding</a>
     </div>
-    <div class="engagement" style="margin-top:16px">Your onboarding email tells you whether you report as <strong>Unit&nbsp;1</strong> or <strong>Unit&nbsp;2</strong> — the tools differ, the invoice is the same.</div>
+    <div class="engagement" style="margin-top:16px">One lane for everyone: a monthly <strong>hours forecast</strong> in the futureproof form, then <strong>one invoice</strong> for the hours you actually worked.</div>
   </div>
 
   <section class="block" id="rhythm">
@@ -117,30 +116,18 @@
     <p class="sub">Days 1–31 of the worked month, plus the first five days of the next. Outlined cells are hard deadlines.</p>
     <div class="legend" id="rlegend"></div>
     <div class="rhythm"><div class="rgrid" id="rgrid"></div></div>
-    <p class="rnote">Unit 1 timesheet upload runs to the <b>3rd working day</b> of the next month — weekends shift it. The invoice window opens on the last day of the worked month and closes on the <b>5th</b>.</p>
+    <p class="rnote">Your hours forecast for the <b>current</b> month is due on the <b>19th</b>; updates are accepted until the <b>26th</b>. The invoice window opens on the last day of the worked month and closes on the <b>5th</b>.</p>
   </section>
 
   <section class="block" id="units">
-    <h2>Unit 1 or Unit 2 — your reporting lane</h2>
-    <p class="sub">Same engagement, two reporting systems. You are in exactly one.</p>
+    <h2>Your reporting lane</h2>
+    <p class="sub">Everyone on the engagement reports the same way: a monthly hours forecast to futureproof, actuals on your invoice.</p>
     <div class="unit-cards">
-      <div class="ucard u1">
-        <h3>Unit 1 <span class="badge" style="background:#E0872D">Power Apps</span></h3>
-        <div class="tool">MSD Effort Management Application</div>
-        <dl>
-          <dt>20th – 22nd</dt><dd>Log actual effort to date <b>and</b> submit next month's forecast. Automated daily reminders run during the window.</dd>
-          <dt>27th – 29th</dt><dd>Adjust and finalise this month's actual hours.</dd>
-          <dt>28th – 3rd working day</dt><dd>Upload your MSD-approved timesheet.</dd>
-          <dt>Absence &amp; overtime</dt><dd>Standard MSD project approvals.</dd>
-          <dt>Support</dt><dd>Contact details are in your onboarding email.</dd>
-          <dt>Submit your timesheet</dt><dd><a href="https://apps.powerapps.com/play/e/default-a00de4ec-48a8-43a6-be74-e31274e2060d/a/8289b2ce-107c-4f9c-ac17-f4265859cf52?tenantId=a00de4ec-48a8-43a6-be74-e31274e2060d&amp;source=portal" target="_blank" rel="noopener">Timesheet Management — Power Apps</a></dd>
-        </dl>
-      </div>
       <div class="ucard">
-        <h3>Unit 2 <span class="badge" style="background:var(--blue)">futureproof form</span></h3>
+        <h3>Hours forecast <span class="badge" style="background:var(--blue)">futureproof form</span></h3>
         <div class="tool">futureproof Working Hours Forecast</div>
         <dl>
-          <dt>By the 19th</dt><dd>Submit your total monthly hours forecast. Updates accepted until the <b>26th</b>; only resubmit when plans change — the latest entry wins.</dd>
+          <dt>By the 19th</dt><dd>Submit your total hours forecast for the <b>current</b> month. Updates accepted until the <b>26th</b>; only resubmit when plans change — the latest entry wins.</dd>
           <dt>Hours only</dt><dd>Report in <b>hours</b>. Man-days (MDs) are not accepted.</dd>
           <dt>Actuals</dt><dd>Declared through your monthly invoice — no separate actuals step.</dd>
           <dt>Vacation</dt><dd>Get MSD project-level approval <b>before</b> updating the forecast.</dd>
@@ -150,12 +137,12 @@
         </dl>
       </div>
     </div>
-    <div class="warn"><b>Why the windows matter:</b> Unit 1 submissions arriving after the window defer your payment to the next cycle — a month's wait for a day's delay. Unit 2 forecasts feed the client's budget allocation: invoices are paid on actual hours, exact matching isn't required, but consistently accurate forecasting is mandatory.</div>
+    <div class="warn"><b>Why the forecast matters:</b> your forecast feeds the client's budget allocation. Invoices are paid on actual hours and exact matching isn't required — but a consistently accurate, on-time forecast is mandatory.</div>
   </section>
 
   <section class="block" id="invoicing">
     <h2>One invoice a month — done right</h2>
-    <p class="sub">Send between the last day of the worked month and the 5th of the following month, to <a href="mailto:invoices@fproof.eu"><b>invoices@fproof.eu</b></a>. Invoice once your timesheet is approved.</p>
+    <p class="sub">Send between the last day of the worked month and the 5th of the following month, to <a href="mailto:invoices@fproof.eu"><b>invoices@fproof.eu</b></a>. Invoice for the hours you actually worked, once the month has closed.</p>
 
     <div class="bill">
       <b>Bill to:</b><br>
@@ -171,7 +158,7 @@
       <li><b>Sequential, unique invoice number</b> from your own numbering series.</li>
       <li><b>Issue date</b> = the date you actually submit.</li>
       <li><b>Taxable supply date (DUZP)</b> = the last calendar day of the worked month.</li>
-      <li><b>Approved timesheet attached</b> where generated (Unit 1 always; Unit 2 where available).</li>
+      <li><b>No timesheet attachment needed</b> — your hours are confirmed to us through the client.</li>
       <li><b>Hours × rate per your agreement</b>, currency as contracted.</li>
     </ul>
 
@@ -207,10 +194,7 @@
 <script>
 // ── DATA — monthly rhythm; edit windows here if the process changes ──────────
 const LANES = [
-  {label:'Unit 2 · forecast', color:'#4A79FF', spans:[[19,19,'due'],[20,26,'']], note:'due 19th, updates until 26th'},
-  {label:'Unit 1 · forecast + actuals', color:'#E0872D', spans:[[20,22,'']]},
-  {label:'Unit 1 · finalise actuals', color:'#E0872D', spans:[[27,29,'']]},
-  {label:'Unit 1 · timesheet upload', color:'#E0872D', spans:[[28,34,'']]},
+  {label:'Forecast · this month', color:'#4A79FF', spans:[[19,19,'due'],[20,26,'']], note:'due 19th, updates until 26th'},
   {label:'Invoice → invoices@fproof.eu', color:'#2A9D6F', spans:[[31,36,'due']]},
 ];
 // grid columns: 1..31 = worked month, 32..36 = 1st..5th of next month
