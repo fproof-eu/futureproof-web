@@ -8,6 +8,7 @@ futureproof public web deliverables
 | HCL/MSD Contractor Onboarding — Step 1 | onboarding | hcl | 2026-09-01 | https://prezentacia.fproof.eu/onboarding/hcl/ |
 | HCL/MSD Time & Billing — Step 2 | onboarding | hcl-billing | 2026-09-04 (updated 2026-11-18: single forecast lane, Unit 1/2 removed) | https://prezentacia.fproof.eu/onboarding/hcl-billing/ |
 | futureproof — Company Introduction 2026 (public) | presentations | intro-deck | 2026-10-15 | https://prezentacia.fproof.eu/presentations/intro-deck/ |
+| Power BI Developer — upřesnění zadání (client intake questionnaire, temporary) | intake | powerbi-developer | 2026-12-02 | https://prezentacia.fproof.eu/intake/powerbi-developer/ |
 
 ## Unpublished
 

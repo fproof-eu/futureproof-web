@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI Developer — upřesnění zadání</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, peer-to-peer intake brief from a boutique recruiter to a hiring manager
+   IDEA: a printed briefing questionnaire — one column, numbered blocks, tick-the-box answers
+   PICTURE: the working form itself, chips you tap, progress bar that fills
+   COLOUR and TYPE: futureproof brand — #4A79FF accent on white / deep ink; Poppins titles, Open Sans body
+   LAYOUT: sticky slim bar (brand, progress, CZ/EN), hero with "why", six blocks, dark send-back panel */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F5F7FB,#0D1320);--card:light-dark(#FFFFFF,#151D2E);--ink:light-dark(#18202F,#E8EDF6);
+  --muted:light-dark(#5A6476,#9AA6BB);--line:light-dark(#E1E6EF,#26314A);--accent:#4A79FF;
+  --accent-soft:light-dark(#EDF2FF,#1B2847);--ok:light-dark(#178A5E,#3CCB8F);--panel:#141C2C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Open Sans',system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.btn,.num{font-family:'Poppins',system-ui,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px 64px}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.barin{max-width:780px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:700;font-size:15px;white-space:nowrap}.brand b{color:var(--accent);font-weight:700}
+.prog{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s ease}
+.ptxt{font-size:13px;color:var(--muted);white-space:nowrap}
+.langs{display:flex;gap:4px}
+.langs button{border:1px solid var(--line);background:var(--card);color:var(--muted);font:600 13px 'Poppins',sans-serif;padding:6px 10px;border-radius:7px;cursor:pointer;min-height:34px}
+.langs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{padding:44px 0 6px}
+.kick{font-size:14px;color:var(--accent);font-weight:600;margin:0}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:8px 0 8px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 24px}
+.why{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.why h3{margin:0 0 6px;font-size:18px}.why p{margin:0 0 8px}.why p:last-child{margin:0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.how div{background:var(--accent-soft);border-radius:12px;padding:14px;font-size:14px;color:var(--muted)}
+.how strong{display:block;color:var(--ink);font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;margin-bottom:2px}
+.sec{margin-top:40px}
+.sh{display:flex;gap:12px;align-items:center}
+.num{font-weight:700;font-size:13px;color:#fff;background:var(--accent);border-radius:8px;padding:3px 10px;white-space:nowrap}
+h2{font-size:22px;line-height:1.2;margin:0;text-wrap:balance}
+.si{color:var(--muted);margin:6px 0 14px;font-size:15px}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;transition:border-color .2s}
+.q.done{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.qt{font-weight:600;margin:0;display:flex;gap:10px;align-items:flex-start}
+.qt span:first-child{flex:1}
+.tag{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.chk{color:var(--ok);opacity:0;transition:opacity .2s;font-weight:700}.q.done .chk{opacity:1}
+.hint{font-size:14px;color:var(--muted);margin:4px 0 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.opt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;font:inherit;font-size:15px;line-height:1.3;cursor:pointer;text-align:left;min-height:44px}
+.opt:hover{border-color:var(--accent)}
+.opt.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt:focus-visible,.nb:focus-visible,.btn:focus-visible,textarea:focus-visible,input:focus-visible,.langs button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+textarea{min-height:76px;resize:vertical;margin-top:12px}
+textarea:focus,input:focus{outline:none;border-color:var(--accent)}
+.nb{background:none;border:none;color:var(--accent);font:600 14px 'Open Sans',sans-serif;cursor:pointer;padding:6px 0;margin-top:8px;min-height:36px}
+.fin{margin-top:44px;background:var(--panel);color:#fff;border-radius:18px;padding:26px 24px}
+.fin h2{color:#fff}.fin p{color:#BCC6D8;margin:8px 0 16px}
+.fin label{font-size:14px;color:#BCC6D8}
+.fin input{background:#1E283C;border-color:#34405A;color:#fff;margin:6px 0 16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:none;border-radius:10px;padding:12px 18px;font-weight:600;font-size:15px;cursor:pointer;background:var(--accent);color:#fff;min-height:46px}
+.btn.gh{background:transparent;border:1.5px solid #46536F;color:#fff}
+.mailnote{font-size:13px;color:#9AA6BB;margin:10px 0 0}
+.pl{font-size:13px;color:#9AA6BB;margin:20px 0 6px}
+#pv{width:100%;min-height:220px;max-height:340px;background:#0B111C;border:1px solid #26314A;color:#D5DCE8;font:13px/1.5 ui-monospace,Consolas,monospace;border-radius:10px;padding:14px;margin:0;resize:vertical}
+.reset{background:none;border:none;color:#8C98AE;font-size:13px;text-decoration:underline;cursor:pointer;margin-top:14px;padding:6px 0}
+.reset.warn{color:#FF8A7A}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--ok);color:#fff;padding:11px 18px;border-radius:10px;font:600 14px 'Poppins',sans-serif;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
+@media(max-width:640px){.how{grid-template-columns:minmax(0,1fr)}.brand small{display:none}.barin{gap:10px}.q{padding:14px}.fin{padding:22px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="barin">
+  <div class="brand">future<b>proof</b></div>
+  <div class="prog" aria-hidden="true"><i id="pb"></i></div>
+  <div class="ptxt" id="pt">0/0</div>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="cs">CZ</button><button type="button" data-lang="en">EN</button>
+  </div>
+</div></div>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+/* ── Nastavení ── e-mail doplň; tlačítko „Poslat e-mailem“ se ukáže až s platnou adresou */
+const CONTACT = { name: "Roman Csutkai", company: "futureproof s.r.o.", email: "roman@fproof.eu" };
+const STORE = "fp-intake-pbi-v1";
+
+const UI = {
+ cs:{kick:"futureproof · podklad pro vyhledávání",h1:"Power BI Developer — upřesnění zadání",
+  sub:"Migrace MicroStrategy → Power BI · sémantický model · BigQuery / Keboola",
+  whyT:"Proč se ptáme",
+  why1:"Zadání máme v kostce. Než začneme oslovovat kandidáty, potřebujeme pár věcí upřesnit — abychom vám posílali profily, které sedí napoprvé, a ne pět životopisů na „možná“.",
+  why2:"Vám to ušetří pohovory, které nikam nevedou, kandidátům zbytečná kola a nám hledání naslepo. Pár minut teď ušetří týdny později.",
+  h1t:"Zhruba 8 minut",h1d:"Většina otázek je na kliknutí. Detail můžete kdykoli rozepsat.",
+  h2t:"Nic není povinné",h2d:"Co nevíte, přeskočte nebo označte „nevím“. I to je užitečná informace.",
+  h3t:"Ukládá se samo",h3d:"Rozpracované odpovědi zůstanou ve vašem prohlížeči. Na konci je jedním tlačítkem pošlete zpět.",
+  addNote:"+ Rozepsat",notePh:"Detail, kontext, výjimky…",typeHere:"Vlastními slovy…",multi:"více možností",
+  finT:"Hotovo? Pošlete odpovědi zpět",
+  finP:"Odpovědi zkopírujte a vložte do WhatsAppu nebo e-mailu. Nikam se samy neodesílají — zůstávají jen ve vašem prohlížeči, dokud je nepošlete.",
+  name:"Vyplnil(a) — nepovinné",namePh:"Jméno, role",copy:"Zkopírovat odpovědi",share:"Sdílet…",dl:"Stáhnout .txt",mail:"Poslat e-mailem",
+  mailNote:"Pokud se e-mail neotevře, pošlete odpovědi na: ",pv:"Náhled odpovědí — lze i ručně označit a zkopírovat",
+  copied:"Zkopírováno ✓",copyFail:"Kopírování nevyšlo — označte text v náhledu a zkopírujte ručně",
+  reset:"Vymazat všechny odpovědi",reset2:"Opravdu vymazat? Klikněte znovu",
+  sumT:"POWER BI DEVELOPER — UPŘESNĚNÍ ZADÁNÍ",by:"Vyplnil(a)",date:"Datum",skipped:"Nezodpovězené otázky",
+  foot:"futureproof s.r.o. · Roman Csutkai",file:"powerbi-developer-odpovedi.txt",subj:"Power BI Developer — odpovědi k zadání"},
+ en:{kick:"futureproof · search brief",h1:"Power BI Developer — clarifying the brief",
+  sub:"MicroStrategy → Power BI migration · semantic model · BigQuery / Keboola",
+  whyT:"Why we're asking",
+  why1:"We have the brief in a nutshell. Before we approach candidates, we need to pin down a few things — so the profiles we send fit the first time, instead of five CVs on a “maybe”.",
+  why2:"It saves you interviews that go nowhere, saves candidates pointless rounds, and saves us searching blind. A few minutes now saves weeks later.",
+  h1t:"About 8 minutes",h1d:"Most questions are a single click. Add detail wherever you like.",
+  h2t:"Nothing is mandatory",h2d:"Skip what you don't know or mark “not sure” — that's useful too.",
+  h3t:"Saves automatically",h3d:"Your progress stays in your browser. Send it back with one click at the end.",
+  addNote:"+ Add detail",notePh:"Detail, context, exceptions…",typeHere:"In your own words…",multi:"multiple choice",
+  finT:"Done? Send your answers back",
+  finP:"Copy the answers and paste them into WhatsApp or an e-mail. Nothing is sent automatically — answers stay in your browser until you send them.",
+  name:"Completed by — optional",namePh:"Name, role",copy:"Copy answers",share:"Share…",dl:"Download .txt",mail:"Send by e-mail",
+  mailNote:"If your mail app doesn't open, send the answers to: ",pv:"Answer preview — you can also select and copy it manually",
+  copied:"Copied ✓",copyFail:"Copy failed — select the preview text and copy it manually",
+  reset:"Clear all answers",reset2:"Really clear? Click again",
+  sumT:"POWER BI DEVELOPER — BRIEF CLARIFICATION",by:"Completed by",date:"Date",skipped:"Unanswered questions",
+  foot:"futureproof s.r.o. · Roman Csutkai",file:"powerbi-developer-answers.txt",subj:"Power BI Developer — brief answers"}
+};
+
+const o=(cs,en)=>({cs,en:en||cs});
+const YN=[o("Ano","Yes"),o("Ne","No"),o("Nevím / zatím nerozhodnuto","Not sure / undecided")];
+
+const S=[
+ {t:o("Lokalita, jazyk a spolupráce","Location, language & engagement"),
+  i:o("Tohle potřebujeme vědět jako první — určuje to, koho vůbec můžeme oslovit.","We need this first — it decides who we can approach at all."),
+  q:[
+  {id:"lang",ty:"yn",q:o("Musí kandidát mluvit česky nebo slovensky?","Must the candidate speak Czech or Slovak?"),h:o("Např. kvůli workshopům s byznysem v češtině.","E.g. because business workshops run in Czech.")},
+  {id:"eng",ty:"one",q:o("Jaká úroveň angličtiny je potřeba?","What level of English is needed?"),
+   op:[o("Stačí základní","Basic is fine"),o("Pracovní (B2) — dokumentace, Jira","Working (B2) — docs, Jira"),o("Plynulá (C1+) — vede meetingy","Fluent (C1+) — runs meetings")]},
+  {id:"loc",ty:"multi",q:o("Odkud může kandidát pracovat?","Where can the candidate work from?"),h:o("Pokud jiná země EU, uveďte kterou nebo časové pásmo.","If another EU country, say which one or which time zone."),
+   op:[o("Praha a okolí","Prague area"),o("Kdekoli v ČR","Anywhere in Czechia"),o("Slovensko","Slovakia"),o("Jiná země EU","Other EU country")]},
+  {id:"office",ty:"one",q:o("Jak často je potřeba být v pražské kanceláři?","How often is presence in the Prague office needed?"),
+   op:[o("Vůbec — plně remote","Never — fully remote"),o("Občas (onboarding, workshopy)","Occasionally (onboarding, workshops)"),o("1–2 dny týdně","1–2 days a week"),o("3 a více dní týdně","3+ days a week")]},
+  {id:"form",ty:"one",q:o("Forma spolupráce","Type of engagement"),
+   op:[o("Kontrakt (IČO / B2B)","Contract (B2B / freelance)"),o("HPP","Permanent employment"),o("Obojí je OK","Either is fine")]},
+  {id:"start",ty:"text",q:o("Ideální nástup, délka a kapacita","Ideal start, duration and capacity"),
+   ph:o("např. od ledna 2027, 6 měsíců s možností prodloužení, full-time","e.g. from Jan 2027, 6 months with extension option, full-time")},
+  {id:"budget",ty:"text",q:o("Rozpočet — MD sazba nebo měsíční mzda","Budget — day rate or monthly salary"),
+   h:o("Stačí rozpětí. Ušetří to situaci, kdy vám představíme skvělého kandidáta mimo rozpočet.","A range is enough. It avoids presenting a great candidate who is out of budget."),ph:o("např. 6–8 tis. Kč / MD","e.g. EUR 300–400 / day")}
+ ]},
+ {t:o("Mise a definice úspěchu","Mission & definition of success"),
+  i:o("Abychom kandidátům uměli říct, do čeho jdou — a vybrali ty, kteří to opravdu zvládnou.","So we can tell candidates what they're signing up for — and pick the ones who can deliver."),
+  q:[
+  {id:"why",ty:"one",q:o("Proč migrujete z MicroStrategy právě teď?","Why are you migrating off MicroStrategy now?"),h:o("Pokud je pevný termín (např. konec licence), uveďte ho do poznámky.","If there's a hard date (e.g. licence end), add it as a note."),
+   op:[o("Končí licence / smlouva MSTR","MSTR licence / contract ends"),o("Sjednocení na Microsoft stack","Consolidating on the Microsoft stack"),o("Náklady","Cost"),o("Jiný důvod","Other reason")]},
+  {id:"success",ty:"text",q:o("Co musí být hotové za 3–6 měsíců, abyste řekli „tohle byl dobrý výběr“?","What must be done in 3–6 months for you to say “that was a good hire”?")},
+  {id:"scope",ty:"one",q:o("Role je spíš…","The role is mainly…"),
+   op:[o("Hands-on vývojář — staví modely a reporty","Hands-on developer — builds models and reports"),o("Tech lead / BI architekt — navrhuje a vede ostatní","Tech lead / BI architect — designs and leads others"),o("Kombinace obojího","A mix of both")]},
+  {id:"biz",ty:"one",q:o("Kolik práce tvoří komunikace s byznysem (sběr požadavků, workshopy)?","How much of the work is business-facing (requirements, workshops)?"),
+   op:[o("Minimum — požadavky dostane zpracované","Minimal — requirements arrive ready"),o("Zhruba třetina","About a third"),o("Polovina a víc — je to zároveň analytik","Half or more — also an analyst")]},
+  {id:"units",ty:"multi",q:o("Se kterými útvary bude pracovat nejvíc?","Which business units will they work with most?"),
+   op:[o("Finance / controlling","Finance / controlling"),o("Obchod / sales","Sales"),o("Risk / compliance"),o("Operations"),o("Management / C-level reporting"),o("Jiné","Other")]}
+ ]},
+ {t:o("Rozsah migrace MicroStrategy → Power BI","Migration scope: MicroStrategy → Power BI"),
+  i:o("Rozhoduje, jestli hledáme člověka se zkušeností z MSTR, nebo stačí silný Power BI profil.","This decides whether we need MSTR experience or a strong Power BI profile is enough."),
+  q:[
+  {id:"inv",ty:"one",q:o("Kolik reportů / dashboardů v MSTR zhruba migrujete?","Roughly how many MSTR reports / dashboards are in scope?"),
+   op:[o("Do 20","Up to 20"),o("20–100"),o("100–300"),o("300+"),o("Nevíme — inventura je součástí práce","Unknown — the inventory is part of the job")]},
+  {id:"appr",ty:"one",q:o("Přístup k migraci","Migration approach"),
+   op:[o("1:1 přepis existujících reportů","1:1 rebuild of existing reports"),o("Redesign — racionalizace a nový návrh","Redesign — rationalise and rethink"),o("Kombinace","A mix"),o("Zatím nerozhodnuto","Not decided yet")]},
+  {id:"extract",ty:"one",q:o("Jak se dostane k logice v MSTR (atributy, metriky, filtry)?","How will they get to the MSTR logic (attributes, metrics, filters)?"),
+   op:[o("Vytáhne si ji sám z MSTR","Extracts it from MSTR on their own"),o("Pomůže mu kolega, který MSTR zná","A colleague who knows MSTR will help"),o("Dostane hotovou specifikaci","Gets a ready specification"),o("Stavíme from scratch, MSTR je jen reference","Building from scratch, MSTR is just a reference")]},
+  {id:"mstr",ty:"one",q:o("Je zkušenost s MicroStrategy podmínkou?","Is MicroStrategy experience required?"),
+   op:[o("Must-have"),o("Nice-to-have"),o("Není potřeba","Not needed")]},
+  {id:"pbi",ty:"one",q:o("Kolik toho už v Power BI máte?","How much do you already have in Power BI?"),
+   op:[o("Nic — začínáme od nuly","Nothing — starting from zero"),o("Pár reportů / pilot","A few reports / a pilot"),o("Běžící prostředí s více modely","A running environment with several models")]},
+  {id:"parity",ty:"one",q:o("Kdo ověřuje, že čísla v Power BI sedí s MSTR?","Who verifies that Power BI numbers match MSTR?"),
+   op:[o("Kandidát sám","The candidate"),o("Byznys / klíčoví uživatelé (UAT)","Business / key users (UAT)"),o("Samostatný tester / QA","A dedicated tester / QA"),o("Zatím neřešeno","Not addressed yet")]}
+ ]},
+ {t:o("Tech stack a datová vrstva","Tech stack & data layer"),
+  i:o("Hranice mezi „Power BI developerem“ a „data engineerem“ má každá firma jinde. Tady ji vymezíme.","Every company draws the line between “Power BI developer” and “data engineer” differently. Let's draw yours."),
+  q:[
+  {id:"src",ty:"multi",q:o("Nad čím bude Power BI stát?","What will Power BI sit on top of?"),h:o("Pokud je to ještě otevřené, napište do poznámky.","If it's still open, add a note."),
+   op:[o("Google BigQuery"),o("Keboola"),o("Jiné","Other")]},
+  {id:"prep",ty:"one",q:o("Připravuje si data i sám, nebo dostává hotové tabulky?","Does the person prepare data too, or get ready-made tables?"),
+   op:[o("Jen sémantická vrstva + reporty — data připraví data engineering","Semantic layer + reports only — data engineering prepares data"),o("Částečně — view a SQL úpravy v BigQuery","Partly — views and SQL tweaks in BigQuery"),o("Plný záběr včetně transformací (BigQuery / Keboola)","Full scope incl. transformations (BigQuery / Keboola)")]},
+  {id:"sem",ty:"one",q:o("Sémantický model","Semantic model"),
+   op:[o("Jeden centrální sdílený model","One central shared model"),o("Více doménových modelů","Several domain models"),o("Návrh architektury je součástí role","Designing the architecture is part of the role")]},
+  {id:"fabric",ty:"one",q:o("Microsoft Fabric","Microsoft Fabric"),
+   op:[o("Používáme","In use"),o("Plánujeme / zvažujeme","Planned / considering"),o("Neplánujeme","Not planned"),o("Nevím","Not sure")]},
+  {id:"gov",ty:"one",q:o("Řeší i správu prostředí (workspaces, deployment pipelines, RLS, gateway)?","Do they also run the platform (workspaces, deployment pipelines, RLS, gateway)?"),
+   op:[o("Ano","Yes"),o("Částečně","Partly"),o("Ne — máme Power BI admina","No — we have a Power BI admin")]},
+  {id:"skills",ty:"multi",q:o("Co musí ovládat nad rámec Power BI a DAX?","What must they know beyond Power BI and DAX?"),h:o("Označte must-have; nice-to-have dopište do poznámky.","Tick the must-haves; add nice-to-haves as a note."),
+   op:[o("Pokročilé SQL","Advanced SQL"),o("Power Query / M"),o("Tabular Editor"),o("Git / PBIP / CI-CD"),o("Python"),o("dbt")]}
+ ]},
+ {t:o("Tým a způsob práce","Team & ways of working"),
+  i:o("Na tohle se kandidáti ptají nejčastěji — a pro dlouhodobý fit je to stejně důležité jako technika.","Candidates ask about this most — and for long-term fit it matters as much as the tech."),
+  q:[
+  {id:"solo",ty:"one",q:o("Bude na Power BI sám, nebo v týmu dalších PBI vývojářů?","Will they be the only Power BI person, or part of a PBI team?"),
+   op:[o("Sám","On their own"),o("V týmu (počet do poznámky)","In a team (add size as a note)")]},
+  {id:"roles",ty:"multi",q:o("Kdo další v projektovém týmu je?","Who else is on the project team?"),h:o("Velikost týmu můžete dopsat do poznámky.","Feel free to add team size as a note."),
+   op:[o("Data engineer(s)"),o("Datový architekt","Data architect"),o("Byznys / datový analytik","Business / data analyst"),o("Product owner"),o("Projektový manažer","Project manager"),o("Externí implementační partner","External implementation partner")]},
+  {id:"report",ty:"text",q:o("Komu bude reportovat a kdo mu zadává práci?","Who will they report to, and who assigns the work?"),
+   ph:o("např. Head of BI; požadavky přes PO z financí","e.g. Head of BI; requirements via the finance PO")},
+  {id:"method",ty:"one",q:o("Jak tým pracuje?","How does the team work?"),h:o("Nástroje (Jira, Azure DevOps, Confluence…) do poznámky.","Tools (Jira, Azure DevOps, Confluence…) as a note."),
+   op:[o("Scrum (sprinty)","Scrum (sprints)"),o("Kanban"),o("Projektově / waterfall","Project-based / waterfall"),o("Volnější režim","Loosely structured")]}
+ ]},
+ {t:o("Profil a výběrové řízení","Profile & hiring process"),
+  i:o("Poslední blok: koho chcete vidět, koho ne, a jak rychle se dokážeme točit.","Last block: who you want to see, who you don't, and how fast we can turn things around."),
+  q:[
+  {id:"senior",ty:"one",q:o("Seniorita","Seniority"),op:[o("Medior","Mid-level"),o("Senior"),o("Lead")]},
+  {id:"must",ty:"text",q:o("3 věci, bez kterých kandidáta neposouvat","3 things without which a candidate should not go forward")},
+  {id:"nogo",ty:"text",q:o("Koho určitě nechcete vidět?","Who do you definitely not want to see?"),h:o("Anti-profil je nejrychlejší způsob, jak zúžit výběr.","An anti-profile is the fastest way to narrow the search.")},
+  {id:"tried",ty:"text",q:o("Hledáte už nějakou dobu? Co u dosavadních kandidátů nesedělo?","Have you been searching for a while? What didn't fit with candidates so far?")},
+  {id:"rounds",ty:"text",q:o("Jak vypadá výběrové řízení?","What does the hiring process look like?"),
+   ph:o("např. 1) HM 45 min, 2) technické kolo + case study, rozhodnutí do týdne","e.g. 1) HM 45 min, 2) technical round + case study, decision within a week")},
+  {id:"screen",ty:"yn",q:o("Vyžadujete před nástupem prověrku (background check, výpis z rejstříku trestů)?","Do you require pre-start screening (background check, criminal record extract)?"),h:o("Ovlivňuje to realistické datum nástupu.","It affects the realistic start date.")},
+  {id:"short",ty:"one",q:o("Kolik profilů chcete vidět v první vlně?","How many profiles do you want in the first batch?"),
+   op:[o("1–2 nejlepší","The best 1–2"),o("3–5"),o("Víc pro srovnání trhu","More, to compare the market")]},
+  {id:"fb",ty:"one",q:o("Do kdy typicky dáte feedback na CV?","How fast do you usually give CV feedback?"),
+   op:[o("Do 48 hodin","Within 48 hours"),o("Do týdne","Within a week"),o("Déle","Longer")]},
+  {id:"chan",ty:"multi",q:o("Hledáte i jinými kanály?","Are you searching through other channels too?"),h:o("Pomáhá nám neoslovit kandidáty, kteří už u vás v procesu jsou.","Helps us avoid approaching candidates already in your process."),
+   op:[o("Jen přes futureproof","Only via futureproof"),o("I další agentury","Other agencies too"),o("I interní nábor / doporučení","Internal recruiting / referrals too")]},
+  {id:"free",ty:"text",q:o("Cokoli dalšího, co bychom měli vědět?","Anything else we should know?")}
+ ]}
+];
+const ALL=S.flatMap(s=>s.q), BYID=Object.fromEntries(ALL.map(q=>[q.id,q]));
+
+let st={lang:"cs",a:{},n:{},name:""};
+try{const s=JSON.parse(localStorage.getItem(STORE)||"null");if(s&&typeof s==="object")st=Object.assign(st,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(st));}catch(e){}};
+const U=()=>UI[st.lang]||UI.cs, L=x=>x?(x[st.lang]||x.cs):"";
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=document.getElementById("app");
+const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+const mailOk=/^[^\s@\[\]]+@[^\s@\[\]]+\.[a-z]{2,}$/i.test(CONTACT.email);
+const opts=q=>q.ty==="yn"?YN:(q.op||[]);
+const isOn=(q,k)=>q.ty==="multi"?(Array.isArray(st.a[q.id])&&st.a[q.id].includes(k)):st.a[q.id]===k;
+const done=q=>{const v=st.a[q.id];const has=q.ty==="text"?!!(v&&String(v).trim()):q.ty==="multi"?Array.isArray(v)&&v.length>0:Number.isInteger(v);return has||!!(st.n[q.id]&&st.n[q.id].trim());};
+
+function qHTML(q){
+  const u=U();let b="";
+  if(q.ty==="text"){b=`<textarea data-a="${q.id}" id="t-${q.id}" placeholder="${esc(L(q.ph)||u.typeHere)}">${esc(st.a[q.id]||"")}</textarea>`;}
+  else{
+    b=`<div class="opts" role="group">${opts(q).map((x,k)=>`<button type="button" class="opt${isOn(q,k)?" on":""}" aria-pressed="${isOn(q,k)}" data-q="${q.id}" data-k="${k}">${esc(L(x))}</button>`).join("")}</div>`;
+    const hn=!!(st.n[q.id]&&st.n[q.id].trim());
+    b+=`<button type="button" class="nb" data-nt="${q.id}"${hn?" hidden":""}>${esc(u.addNote)}</button><textarea data-n="${q.id}" id="n-${q.id}"${hn?"":" hidden"} placeholder="${esc(L(q.ph)||u.notePh)}">${esc(st.n[q.id]||"")}</textarea>`;
+  }
+  return `<div class="q${done(q)?" done":""}" id="q-${q.id}"><p class="qt"><span>${esc(L(q.q))}</span>${q.ty==="multi"?`<span class="tag">${esc(u.multi)}</span>`:""}<span class="chk" aria-hidden="true">✓</span></p>${q.h?`<p class="hint">${esc(L(q.h))}</p>`:""}${b}</div>`;
+}
+
+function render(){
+  const u=U();document.documentElement.lang=st.lang;document.title=u.h1;
+  document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===st.lang));
+  app.innerHTML=`
+  <header class="hero"><p class="kick">${esc(u.kick)}</p><h1>${esc(u.h1)}</h1><p class="sub">${esc(u.sub)}</p>
+   <div class="why"><h3>${esc(u.whyT)}</h3><p>${esc(u.why1)}</p><p>${esc(u.why2)}</p></div>
+   <div class="how"><div><strong>${esc(u.h1t)}</strong>${esc(u.h1d)}</div><div><strong>${esc(u.h2t)}</strong>${esc(u.h2d)}</div><div><strong>${esc(u.h3t)}</strong>${esc(u.h3d)}</div></div>
+  </header>
+  ${S.map((s,i)=>`<section class="sec"><div class="sh"><span class="num">${i+1} / ${S.length}</span><h2>${esc(L(s.t))}</h2></div><p class="si">${esc(L(s.i))}</p>${s.q.map(qHTML).join("")}</section>`).join("")}
+  <section class="fin" id="send"><h2>${esc(u.finT)}</h2><p>${esc(u.finP)}</p>
+   <label for="nm">${esc(u.name)}</label><input type="text" id="nm" autocomplete="name" placeholder="${esc(u.namePh)}" value="${esc(st.name)}">
+   <div class="btns">
+    <button type="button" class="btn" id="cp">${esc(u.copy)}</button>
+    ${(!framed&&navigator.share)?`<button type="button" class="btn gh" id="sh">${esc(u.share)}</button>`:""}
+    ${!framed?`<button type="button" class="btn gh" id="dl">${esc(u.dl)}</button>`:""}
+    ${mailOk?`<a class="btn gh" id="ml" href="#">${esc(u.mail)}</a>`:""}
+   </div>
+   ${mailOk?`<p class="mailnote">${esc(u.mailNote)}<strong>${esc(CONTACT.email)}</strong></p>`:""}
+   <p class="pl">${esc(u.pv)}</p><textarea id="pv" readonly></textarea>
+   <button type="button" class="reset" id="rs">${esc(u.reset)}</button>
+  </section>
+  <footer>${esc(u.foot)}</footer>`;
+  refresh();
+}
+
+function ans(q){
+  const v=st.a[q.id];
+  if(q.ty==="text")return (v||"").trim();
+  if(q.ty==="multi")return Array.isArray(v)?v.slice().sort((x,y)=>x-y).map(k=>L(opts(q)[k])).join(", "):"";
+  return Number.isInteger(v)?L(opts(q)[v]):"";
+}
+function summary(){
+  const u=U(),out=[u.sumT];let sk=0;
+  if(st.name.trim())out.push(`${u.by}: ${st.name.trim()}`);
+  const d=new Date();out.push(`${u.date}: ${d.getDate()}. ${d.getMonth()+1}. ${d.getFullYear()}`);
+  S.forEach((s,i)=>{out.push("",`${i+1}. ${L(s.t).toUpperCase()}`);
+    s.q.forEach(q=>{const a=ans(q),n=(st.n[q.id]||"").trim();
+      if(!a&&!n){sk++;return;}
+      out.push(`• ${L(q.q)}`);if(a)out.push(`  → ${a.replace(/\n/g,"\n    ")}`);if(n)out.push(`  ✎ ${n.replace(/\n/g,"\n    ")}`);});});
+  out.push("",`${u.skipped}: ${sk} / ${ALL.length}`);
+  return out.join("\n");
+}
+function refresh(){
+  const n=ALL.filter(done).length;
+  document.getElementById("pb").style.width=(n/ALL.length*100)+"%";
+  document.getElementById("pt").textContent=`${n}/${ALL.length}`;
+  const pv=document.getElementById("pv");if(pv)pv.value=summary();
+}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("show"),2400);}
+function markQ(id){const q=BYID[id],el=document.getElementById("q-"+id);if(!q||!el)return;
+  el.classList.toggle("done",done(q));
+  el.querySelectorAll(".opt").forEach(b=>{const on=isOn(q,+b.dataset.k);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});}
+
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);toast(U().copied);return;}catch(e){}
+  const pv=document.getElementById("pv");
+  try{pv.focus();pv.select();if(document.execCommand("copy")){toast(U().copied);return;}}catch(e){}
+  toast(U().copyFail);
+}
+
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{st.lang=b.dataset.lang;save();render();}));
+
+app.addEventListener("click",e=>{
+  const t=e.target.closest("button,a");if(!t)return;
+  if(t.classList.contains("opt")){
+    const q=BYID[t.dataset.q],k=+t.dataset.k;
+    if(q.ty==="multi"){const a=Array.isArray(st.a[q.id])?st.a[q.id]:[];st.a[q.id]=a.includes(k)?a.filter(x=>x!==k):a.concat(k);}
+    else st.a[q.id]=st.a[q.id]===k?null:k;
+    save();markQ(q.id);refresh();return;
+  }
+  if(t.dataset.nt){const ta=document.getElementById("n-"+t.dataset.nt);t.hidden=true;ta.hidden=false;ta.focus();return;}
+  if(t.id==="cp"){copyText(summary());return;}
+  if(t.id==="sh"){navigator.share({title:U().subj,text:summary()}).catch(()=>{});return;}
+  if(t.id==="dl"){
+    try{const url=URL.createObjectURL(new Blob([summary()],{type:"text/plain;charset=utf-8"}));
+      const a=document.createElement("a");a.href=url;a.download=U().file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}catch(err){toast(U().copyFail);}
+    return;
+  }
+  if(t.id==="ml"){e.preventDefault();window.location.href=`mailto:${CONTACT.email}?subject=${encodeURIComponent(U().subj)}&body=${encodeURIComponent(summary())}`;return;}
+  if(t.id==="rs"){
+    if(!t.classList.contains("warn")){t.classList.add("warn");t.textContent=U().reset2;clearTimeout(t._h);t._h=setTimeout(()=>{t.classList.remove("warn");t.textContent=U().reset;},4000);return;}
+    st={lang:st.lang,a:{},n:{},name:""};save();render();window.scrollTo({top:0,behavior:"smooth"});return;
+  }
+});
+app.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.a){st.a[t.dataset.a]=t.value;save();markQ(t.dataset.a);refresh();}
+  else if(t.dataset.n){st.n[t.dataset.n]=t.value;save();markQ(t.dataset.n);refresh();}
+  else if(t.id==="nm"){st.name=t.value;save();refresh();}
+});
+
+render();
+}
+</script>
+</body>
+</html>
