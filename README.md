@@ -8,7 +8,6 @@ futureproof public web deliverables
 | HCL/MSD Contractor Onboarding — Step 1 | onboarding | hcl | 2026-09-01 | https://prezentacia.fproof.eu/onboarding/hcl/ |
 | HCL/MSD Time & Billing — Step 2 | onboarding | hcl-billing | 2026-09-04 (updated 2026-11-18: single forecast lane, Unit 1/2 removed) | https://prezentacia.fproof.eu/onboarding/hcl-billing/ |
 | futureproof — Company Introduction 2026 (public) | presentations | intro-deck | 2026-10-15 | https://prezentacia.fproof.eu/presentations/intro-deck/ |
-| Power BI Developer — upřesnění zadání (client intake questionnaire, temporary) | intake | powerbi-developer | 2026-12-02 | https://prezentacia.fproof.eu/intake/powerbi-developer/ |
 
 ## Unpublished
 
@@ -19,3 +18,4 @@ Removed 2026-05-29, GA4 non-compliant (no consent banner on client-facing pages)
 | Theorema — AI Recruitment Intelligence | presentations | theorema-intel | https://prezentacia.fproof.eu/presentations/theorema-intel/ |
 | Vault Progress Dashboard | dashboard | dashboard | https://prezentacia.fproof.eu/dashboard/ |
 | Tropic Square — Senior FW Engineer Sourcing Strategy | presentations | tropic-square-fw-sourcing | https://prezentacia.fproof.eu/presentations/tropic-square-fw-sourcing/ |
+| Power BI Developer — upřesnění zadání (client intake questionnaire; live 2026-12-02 → removed 2026-12-03 after answers received, temporary by design) | intake | powerbi-developer | https://prezentacia.fproof.eu/intake/powerbi-developer/ |
